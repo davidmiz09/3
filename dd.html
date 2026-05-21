@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>גנן - גינון מקצועי ואמין לכל בית ועסק | עיצוב והקמת גינות</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & SYSTEM ROOT --- */
+        :root {
+            --forest: #2D6A4F;
+            --dark-forest: #1B4332;
+            --deep-jungle: #081C15;
+            --lime: #74C69D;
+            --bright-lime: #52B788;
+            --soil: #8B5E3C;
+            --dark-soil: #6C472B;
+            --cream: #FEFAE0;
+            --white: #FFFFFF;
+            --glow-green: rgba(116, 198, 157, 0.5);
+            --glow-soil: rgba(139, 94, 60, 0.4);
+        }
+
+        /* --- GLOBAL RESETS & STRICT TYPOGRAPHY --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Heebo', sans-serif !important;
+            font-weight: 900 !important;
+            letter-spacing: -0.5px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--deep-jungle);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        body {
+            direction: rtl;
+            text-align: right;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- PERSISTENT FLOATING INTERACTION ELEMENTS --- */
+        .floating-action-node {
+            position: fixed;
+            bottom: 24px;
+            z-index: 5000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--white);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .float-whatsapp {
+            left: 24px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        .float-whatsapp:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        .float-phone {
+            right: 24px;
+            background: linear-gradient(135deg, var(--forest), var(--bright-lime));
+            animation: phonePulse 2s infinite alternate;
+        }
+        .float-phone:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px var(--glow-green);
+        }
+
+        .seasonal-badge-ribbon {
+            position: fixed;
+            top: 180px;
+            left: -45px;
+            background: linear-gradient(135deg, var(--soil), #D4A373);
+            color: var(--cream);
+            padding: 12px 50px;
+            transform: rotate(-45deg);
+            z-index: 4999;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            border: 3px dashed var(--cream);
+            font-size: 1rem;
+            animation: ribbonFloat 3s ease-in-out infinite alternate;
+        }
+
+        /* --- GLOBAL ANIMATIONS --- */
+        @keyframes phonePulse {
+            0% { box-shadow: 0 0 0 0 rgba(116, 198, 157, 0.8); }
+            100% { box-shadow: 0 0 0 25px rgba(116, 198, 157, 0); }
+        }
+        @keyframes ribbonFloat {
+            0% { transform: rotate(-45deg) translateY(0); }
+            100% { transform: rotate(-45deg) translateY(-12px); }
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(100%, 0, 0); }
+        }
+        @keyframes leafDrift {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(100vh) translateX(60px) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- STRUCTURAL DESIGN (DENSE & PACKED) --- */
+        section {
+            position: relative;
+            padding: 120px 4% 100px;
+            overflow: hidden;
+            border-bottom: 4px solid var(--dark-forest);
+        }
+
+        .section-title-block {
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 5;
+            display: inline-block;
+        }
+        .section-title-text {
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            color: var(--cream);
+            position: relative;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .title-underline-decor {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--lime), transparent);
+            margin-top: 12px;
+            border-radius: 5px;
+        }
+
+        .chip-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background-color: var(--deep-jungle);
+            border: 3px solid var(--lime);
+            color: var(--cream);
+            font-size: 0.95rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .status-badge-mini {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--soil);
+            color: var(--cream);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border: 2px solid var(--cream);
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .btn-lush-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--soil), var(--dark-soil));
+            color: var(--cream);
+            text-decoration: none;
+            border: 3px solid var(--lime);
+            border-radius: 4px;
+            font-size: 1.3rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .btn-lush-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--glow-green);
+            border-color: var(--white);
+            background: linear-gradient(135deg, var(--forest), var(--dark-forest));
+        }
+        .btn-lime-accent {
+            background: linear-gradient(135deg, var(--lime), var(--bright-lime));
+            color: var(--deep-jungle);
+            border-color: var(--deep-jungle);
+        }
+        .btn-lime-accent:hover {
+            background: var(--cream);
+            color: var(--deep-jungle);
+            border-color: var(--forest);
+        }
+
+        .organic-wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+            z-index: 4;
+        }
+        .organic-wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(150% + 1.3px);
+            height: 60px;
+            fill: var(--deep-jungle);
+        }
+        .divider-top-wave {
+            top: 0;
+            bottom: auto;
+            transform: rotate(0deg);
+        }
+
+        /* --- SECTION 1: HEADER & NAVBAR --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 4000;
+            background-color: var(--dark-forest);
+            border-bottom: 5px solid var(--soil);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+        }
+        .nav-core-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 4%;
+            gap: 20px;
+        }
+        .logo-frame {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--cream);
+            font-size: 2.5rem;
+        }
+        .logo-frame svg {
+            stroke: var(--lime);
+            fill: var(--forest);
+        }
+        .nav-links-rtl {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links-rtl a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: color 0.2s ease;
+        }
+        .nav-links-rtl a:hover {
+            color: var(--lime);
+        }
+        .header-chips-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 500px;
+        }
+        .ticker-strip-marquee {
+            background-color: var(--soil);
+            border-top: 3px solid var(--cream);
+            padding: 8px 0;
+            overflow: hidden;
+            display: flex;
+        }
+        .marquee-content-node {
+            display: inline-flex;
+            white-space: nowrap;
+            gap: 60px;
+            padding-right: 60px;
+            animation: marqueeScroll 25s linear infinite;
+            color: var(--cream);
+            font-size: 1.1rem;
+        }
+        .hamburger-icon {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hamburger-icon span {
+            display: block;
+            width: 35px;
+            height: 5px;
+            background-color: var(--cream);
+            border-radius: 3px;
+        }
+
+        /* --- SECTION 2: HERO INTERFACE --- */
+        .hero-viewport-packed {
+            position: relative;
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(8, 28, 21, 0.95)), 
+                        url('https://images.unsplash.com/photo-1558904541-efa8c3a30fc9?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-bottom: 140px;
+        }
+        .leaf-fall-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .falling-leaf {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            animation: leafDrift 10s linear infinite;
+        }
+        .hero-text-grid {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+        }
+        .massive-headline {
+            font-size: clamp(3.2rem, 7.5vw, 8rem);
+            line-height: 1.1;
+            color: var(--cream);
+            margin-bottom: 25px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+        }
+        .hero-subtitle-bold {
+            font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+            color: var(--lime);
+            margin-bottom: 45px;
+            max-width: 900px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-actions-container {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 70px;
+            flex-wrap: wrap;
+        }
+        .hero-counters-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+        .counter-card-hardware {
+            background-color: rgba(8, 28, 21, 0.85);
+            border: 3px solid var(--lime);
+            padding: 30px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        .counter-number-huge {
+            font-size: 3.5rem;
+            color: var(--lime);
+            margin-bottom: 8px;
+        }
+        .counter-label-bold {
+            font-size: 1.15rem;
+            color: var(--cream);
+        }
+        .absolute-tags-cloud {
+            position: absolute;
+            left: 4%;
+            top: 10%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 6;
+        }
+        .absolute-tags-cloud .chip-tag {
+            transform: rotate(-4deg);
+            box-shadow: 5px 8px 20px rgba(0,0,0,0.6);
+            background-color: var(--soil);
+            border-color: var(--cream);
+        }
+
+        /* --- SECTION 3: TRUST BAR --- */
+        .trust-strip-soil {
+            background-color: var(--soil);
+            border-top: 5px solid var(--cream);
+            border-bottom: 5px solid var(--dark-soil);
+            padding: 40px 4%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        .trust-item-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+            color: var(--cream);
+        }
+        .trust-item-node svg {
+            color: var(--lime);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+        }
+        .trust-item-text {
+            font-size: 1.25rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* --- SECTION 4: SERVICES SECTION (WITH IMAGES) --- */
+        .services-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .service-hardware-card {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-hardware-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--lime);
+            box-shadow: 0 15px 35px var(--glow-green);
+        }
+        .service-card-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid var(--forest);
+        }
+        .service-card-content {
+            padding: 30px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .service-card-header-icon {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .service-card-header-icon svg {
+            color: var(--lime);
+            flex-shrink: 0;
+        }
+        .service-card-title {
+            font-size: 1.6rem;
+            color: var(--cream);
+        }
+        .service-card-desc {
+            font-size: 1.1rem;
+            color: rgba(254, 250, 224, 0.85);
+            line-height: 1.6;
+        }
+        .full-width-banner-panel {
+            background: linear-gradient(95deg, var(--soil), var(--dark-soil));
+            border: 4px solid var(--lime);
+            padding: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .full-width-banner-panel h3 {
+            font-size: 1.9rem;
+            color: var(--cream);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* --- SECTION 5: WHY US --- */
+        .why-dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 340px 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+        .why-bullets-column {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .why-bullet-card {
+            background-color: rgba(45, 106, 79, 0.25);
+            border-right: 8px solid var(--lime);
+            padding: 25px;
+            border-radius: 4px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        .why-bullet-card svg {
+            color: var(--lime);
+            flex-shrink: 0;
+        }
+        .why-bullet-title {
+            font-size: 1.35rem;
+            color: var(--cream);
+            margin-bottom: 6px;
+        }
+        .why-bullet-desc {
+            font-size: 1.05rem;
+            color: rgba(254, 250, 224, 0.8);
+            line-height: 1.5;
+        }
+        .central-orbit-badge {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: var(--soil);
+            border: 5px solid var(--cream);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+        }
+        .central-orbit-badge h4 {
+            font-size: 3.5rem;
+            color: var(--cream);
+            line-height: 1;
+        }
+        .central-orbit-badge span {
+            font-size: 1.2rem;
+            color: var(--lime);
+            margin-top: 8px;
+        }
+        .orbit-tag-node {
+            position: absolute;
+            background-color: var(--dark-forest);
+            border: 3px solid var(--lime);
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .ot-1 { top: -15px; left: 50%; transform: translateX(-50%); }
+        .ot-2 { bottom: -15px; left: 50%; transform: translateX(-50%); }
+        .ot-3 { left: -25px; top: 50%; transform: translateY(-50%); }
+        .ot-4 { right: -25px; top: 50%; transform: translateY(-50%); }
+
+        .neighborhood-box-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .locality-card-chip {
+            background-color: var(--dark-forest);
+            border: 3px dashed var(--soil);
+            padding: 16px 36px;
+            font-size: 1.25rem;
+            color: var(--cream);
+            border-radius: 4px;
+        }
+
+        /* --- SECTION 6: PROCESS FLOW --- */
+        .process-flow-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 35px;
+        }
+        .process-card-node {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .process-step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--soil);
+            color: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 25px;
+            border: 3px solid var(--cream);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .process-node-title {
+            font-size: 1.5rem;
+            color: var(--lime);
+            margin-bottom: 12px;
+        }
+        .process-node-desc {
+            font-size: 1.1rem;
+            color: rgba(254, 250, 224, 0.85);
+            line-height: 1.5;
+        }
+
+        /* --- SECTION 7: PROJECTS 9-CARD MASONRY --- */
+        .projects-packed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .project-hardware-panel {
+            height: 360px;
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        .project-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s ease;
+        }
+        .project-hardware-panel:hover .project-image-placeholder {
+            transform: scale(1.1);
+        }
+        .project-overlay-content {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 28, 21, 0.95) 20%, transparent 80%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            z-index: 5;
+        }
+        .project-headline-title {
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-top: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- SECTION 8: SEASONAL OFFERS --- */
+        .seasonal-offers-section {
+            background: linear-gradient(rgba(139, 94, 60, 0.9), rgba(108, 71, 43, 0.95)), 
+                        url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            border-top: 5px solid var(--cream);
+            border-bottom: 5px solid var(--dark-soil);
+        }
+        .offers-packed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .offer-commercial-card {
+            background-color: rgba(8, 28, 21, 0.95);
+            border: 4px solid var(--lime);
+            padding: 45px 35px;
+            border-radius: 4px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .offer-title-text {
+            font-size: 1.9rem;
+            color: var(--cream);
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .price-tag-huge {
+            font-size: 3.2rem;
+            color: var(--lime);
+            margin-bottom: 35px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.4);
+        }
+        .offer-scrolling-strip {
+            background-color: var(--deep-jungle);
+            border: 3px dashed var(--lime);
+            padding: 15px;
+            overflow: hidden;
+            display: flex;
+        }
+        .offer-scrolling-strip .marquee-content-node {
+            animation-duration: 18s;
+            color: var(--lime);
+        }
+
+        /* --- SECTION 9: TESTIMONIALS (WITH AVATARS) --- */
+        .testimonials-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .testimonial-hardware-card {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            padding: 35px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .reviewer-profile-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .reviewer-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 3px solid var(--lime);
+            object-fit: cover;
+        }
+        .review-stars-row {
+            display: flex;
+            gap: 5px;
+            color: var(--lime);
+            margin-bottom: 15px;
+        }
+        .review-quote-body {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--cream);
+            margin-bottom: 20px;
+        }
+        .reviewer-identity-block {
+            font-size: 1.1rem;
+            color: var(--lime);
+        }
+        .centered-reviews-metric {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .centered-reviews-metric svg { color: var(--lime); }
+
+        /* --- SECTION 10: FAQ ACCORDION --- */
+        .faq-accordion-stack {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .faq-hardware-row {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .faq-trigger-header {
+            padding: 26px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: var(--cream);
+        }
+        .faq-toggle-icon {
+            width: 36px;
+            height: 36px;
+            background-color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+        .faq-toggle-icon svg { color: var(--cream); }
+        .faq-response-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 35px;
+            color: rgba(254, 250, 224, 0.9);
+            line-height: 1.7;
+            font-size: 1.15rem;
+        }
+        .faq-hardware-row.item-expanded {
+            border-color: var(--lime);
+        }
+        .faq-hardware-row.item-expanded .faq-response-panel {
+            padding-bottom: 26px;
+        }
+        .faq-hardware-row.item-expanded .faq-toggle-icon {
+            transform: rotate(45deg);
+            background-color: var(--soil);
+        }
+
+        /* --- SECTION 11: CONTACT SYSTEM MODULE --- */
+        .contact-twin-columns {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+        }
+        .contact-form-hardware {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--forest);
+            padding: 45px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .form-group-node {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .form-group-node label {
+            font-size: 1.2rem;
+            color: var(--lime);
+        }
+        .input-hardware-field {
+            padding: 18px;
+            background-color: var(--deep-jungle);
+            border: 3px solid var(--forest);
+            color: var(--cream);
+            font-size: 1.15rem;
+            border-radius: 4px;
+        }
+        .input-hardware-field:focus {
+            outline: none;
+            border-color: var(--lime);
+            box-shadow: 0 0 20px var(--glow-green);
+        }
+        .contact-info-block-hardware {
+            background-color: var(--dark-forest);
+            border: 4px solid var(--soil);
+            padding: 45px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .info-vector-line {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.35rem;
+        }
+        .info-vector-line svg { color: var(--lime); flex-shrink: 0; }
+        
+        .badges-horizontal-stack {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .dark-placeholder-map {
+            background: linear-gradient(rgba(8, 28, 21, 0.85), rgba(8, 28, 21, 0.95)),
+                        url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80') center/cover;
+            border: 3px dashed var(--soil);
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--lime);
+            text-align: center;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        /* --- SECTION 12: FOOTER SYSTEMS --- */
+        footer {
+            background-color: var(--deep-jungle);
+            border-top: 8px solid var(--soil);
+            padding: 100px 4% 40px;
+            position: relative;
+        }
+        .footer-packed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        .footer-column-node h4 {
+            font-size: 1.4rem;
+            color: var(--lime);
+            margin-bottom: 25px;
+        }
+        .footer-column-node ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .footer-column-node ul a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.15rem;
+            transition: color 0.2s ease;
+        }
+        .footer-column-node ul a:hover {
+            color: var(--lime);
+        }
+        .social-row-vectors {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-vector-link {
+            width: 48px;
+            height: 48px;
+            background-color: var(--dark-forest);
+            border: 3px solid var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            color: var(--lime);
+            transition: all 0.2s ease;
+        }
+        .social-vector-link:hover {
+            border-color: var(--cream);
+            background-color: var(--soil);
+            color: var(--cream);
+        }
+        .footer-legal-bar {
+            border-top: 3px solid var(--dark-forest);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1100px) {
+            .why-dashboard-container { grid-template-columns: 1fr; }
+            .central-orbit-badge { margin: 40px auto; }
+            .contact-twin-columns { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links-rtl {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--dark-forest);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 5px solid var(--soil);
+            }
+            .nav-links-rtl.mobile-visible { display: flex; }
+            .hamburger-icon { display: flex; }
+            .header-chips-row, .absolute-tags-cloud { display: none; }
+            section { padding: 80px 4% 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/972500000000" class="floating-action-node float-whatsapp" target="_blank">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>שלח הודעה</span>
+    </a>
+    <a href="tel:*1234" class="floating-action-node float-phone">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>התקשר עכשיו</span>
+    </a>
+    <div class="seasonal-badge-ribbon">מבצע עונתי!</div>
+
+    <header>
+        <div class="nav-core-wrapper">
+            <a href="#" class="logo-frame">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 0 8.5C17 15 15 18 11 20z"/><path d="M19 2c-2.26 4.33-5.27 7.15-8 10"/></svg>
+                <span>גנן</span>
+            </a>
+
+            <nav class="nav-links-rtl" id="nav-menu">
+                <a href="#home">בית</a>
+                <a href="#services">שירותים</a>
+                <a href="#why-us">פרויקטים</a>
+                <a href="#contact">צור קשר</a>
+            </nav>
+
+            <div class="header-chips-row">
+                <div class="chip-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>מוסמך</span></div>
+                <div class="chip-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>אורגני</span></div>
+                <div class="chip-tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>מבוטח</span></div>
+            </div>
+
+            <a href="tel:*1234" class="btn-lush-action btn-lime-accent" style="padding: 12px 28px; font-size: 1.1rem;">התקשר עכשיו</a>
+
+            <button class="hamburger-icon" id="hamburger-toggle" aria-label="תפריט">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="ticker-strip-marquee">
+            <div class="marquee-content-node">
+                <span>🌿 זמינים כל השבוע — גיזום, עיצוב, השקיה — מחירים הוגנים — מורשה ומבוטח — מעל 600 גינות מטופלות 🌿</span>
+                <span>🌿 זמינים כל השבוע — גיזום, עיצוב, השקיה — מחירים הוגנים — מורשה ומבוטח — מעל 600 גינות מטופלות 🌿</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-viewport-packed">
+        <div class="leaf-fall-container" id="leaf-container"></div>
+        
+        <div class="hero-text-grid">
+            <h1 class="massive-headline">הגינה שחלמת עליה<br>מתחילה כאן</h1>
+            <p class="hero-subtitle-bold">שירות גינון מקצועי לבית ולעסק — מגיעים אליך ומטפלים בכל דבר ביסודיות ויעילות מוחלטת.</p>
+            
+            <div class="hero-actions-container">
+                <a href="#contact" class="btn-lush-action btn-lime-accent">קבל הצעת מחיר חינם</a>
+                <a href="#services" class="btn-lush-action">השירותים שלנו</a>
+            </div>
+
+            <div class="hero-counters-matrix">
+                <div class="counter-card-hardware">
+                    <div class="counter-number-huge" data-target="12">0</div>
+                    <div class="counter-label-bold">שנות ניסיון מקצועי</div>
+                </div>
+                <div class="counter-card-hardware">
+                    <div class="counter-number-huge" data-target="600">0</div>
+                    <div class="counter-label-bold">גינות מטופלות ומעוצבות</div>
+                </div>
+                <div class="counter-card-hardware">
+                    <div class="counter-number-huge" data-target="100">0</div>
+                    <div class="counter-label-bold">שביעות רצון לקוחות</div>
+                </div>
+                <div class="counter-card-hardware">
+                    <div class="counter-number-huge" data-target="100">0</div>
+                    <div class="counter-label-bold">אחריות מלאה בשטח</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute-tags-cloud">
+            <span class="chip-tag">גיזום מקצועי</span>
+            <span class="chip-tag">עיצוב גינות</span>
+            <span class="chip-tag">מערכות השקיה</span>
+            <span class="chip-tag">דשא סינתטי</span>
+            <span class="chip-tag">טיפול עצים</span>
+        </div>
+
+        <div class="organic-wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,4.75,55.17,12.76,82.23,22,143.83,43,205.58,61,269.1,61.89A488.68,488.68,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <div class="trust-strip-soil">
+        <div class="trust-item-node">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="trust-item-text">זמינות כל השבוע</span>
+        </div>
+        <div class="trust-item-node">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="trust-item-text">מבוטח במלואו</span>
+        </div>
+        <div class="trust-item-node">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="trust-item-text">רישיון מקצועי</span>
+        </div>
+        <div class="trust-item-node">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="trust-item-text">דירוג 5 כוכבים</span>
+        </div>
+        <div class="trust-item-node">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+            <span class="trust-item-text">אחריות על עבודה</span>
+        </div>
+    </div>
+
+    <section id="services">
+        <div class="section-title-block">
+            <h2 class="section-title-text">השירותים שלנו</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="services-layout-grid">
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">פופולרי</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="9.8" y1="8.2" x2="21" y2="19"/><line x1="9.8" y1="15.8" x2="14" y2="11.5"/><circle cx="18" cy="5" r="3"/><line x1="21" y1="5" x2="15" y2="10.5"/></svg>
+                        <h3 class="service-card-title">גיזום וסידור צמחייה</h3>
+                    </div>
+                    <p class="service-card-desc">עיצוב שיחים מקיף, פינוי ענפים יבשים והחזרת המראה הנקי לגינה שלכם ביעילות.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">חדש</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1508849789987-4e5333c12b78?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v12"/><path d="M6 12h12"/></svg>
+                        <h3 class="service-card-title">עיצוב גינות מקצועי</h3>
+                    </div>
+                    <p class="service-card-desc">תכנון אדריכלי מדויק המשלב צמחייה עשירה וחסכונית במים ואלמנטים דקורטיביים.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">עונתי</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <h3 class="service-card-title">מערכות השקיה</h3>
+                    </div>
+                    <p class="service-card-desc">התקנת מחשבי השקיה דיגיטליים, טפטפות חכמות ופתרון בעיות לחץ מים בחצר.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">פופולרי</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1533460004989-cef01064af7e?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                        <h3 class="service-card-title">דשא טבעי וסינתטי</h3>
+                    </div>
+                    <p class="service-card-desc">אספקה והנחת מרבדי דשא ירוקים ועמידים לאורך זמן ברמת גימור עילאית ונקייה.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">קריטי</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 12l3-3 3 3"/><path d="M12 9V3"/><path d="M19 12l-7-7-7 7"/></svg>
+                        <h3 class="service-card-title">כריתת עצים והסרת גדמים</h3>
+                    </div>
+                    <p class="service-card-desc">עבודה בגובה עם ציוד מוסמך לכריתה בטיחותית של עצים מסוכנים או מפריעים לתשתיות.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">עונתי</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1587334206506-696661c36b69?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <h3 class="service-card-title">טיפול וריסוס צמחים</h3>
+                    </div>
+                    <p class="service-card-desc">הדברת מזיקים מותאמת, דישון קרקע אורגני והצלת צמחים חולים מחיידקים עונתיים.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">חדש</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <h3 class="service-card-title">בניית גדרות ופרגולות</h3>
+                    </div>
+                    <p class="service-card-desc">תיחום חצרות בעץ איכותי או חומרים מרוכבים לשמירה על פרטיות מקסימלית ומראה כפרי.</p>
+                </div>
+            </div>
+            <div class="service-hardware-card">
+                <span class="status-badge-mini">מבוקש</span>
+                <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="service-card-content">
+                    <div class="service-card-header-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1z"/><path d="M21 12h-8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1z"/><path d="M11 22H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1z"/><path d="M21 22h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1z"/></svg>
+                        <h3 class="service-card-title">ניקוי וסידור חצרות</h3>
+                    </div>
+                    <p class="service-card-desc">שיקום יסודי לגינות מוזנחות, הרמת עלים, פינוי פסולת גינון קשה והברקת השטח.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="full-width-banner-panel">
+            <h3>לא מצאת את השירות שאתה מחפש? התקשר אלינו ונמצא פתרון מהיר!</h3>
+            <a href="#contact" class="btn-lush-action btn-lime-accent">דברו איתנו</a>
+        </div>
+    </section>
+
+    <section id="why-us" style="background-color: rgba(45, 106, 79, 0.05);">
+        <div class="organic-wave-divider divider-top-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,4.75,55.17,12.76,82.23,22,143.83,43,205.58,61,269.1,61.89A488.68,488.68,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <div class="section-title-block">
+            <h2 class="section-title-text">למה לבחור בנו?</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="why-dashboard-container">
+            <div class="why-bullets-column">
+                <div class="why-bullet-card">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                        <h4 class="why-bullet-title">מקצועיות ללא פשרות</h4>
+                        <p class="why-bullet-desc">צוות מנוסה שמכיר כל צמח, עץ וסוג אדמה לעבודה מדויקת ואמינה בשטח.</p>
+                    </div>
+                </div>
+                <div class="why-bullet-card">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                        <h4 class="why-bullet-title">שמירה על הטבע</h4>
+                        <p class="why-bullet-desc">שימוש חכם במשאבים, חומרי דישון ירוקים וחומרים ידידותיים לסביבה בלבד.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="central-orbit-badge">
+                <h4>12+</h4>
+                <span>שנות מוניטין</span>
+                <div class="orbit-tag-node ot-1">מקצועי</div>
+                <div class="orbit-tag-node ot-2">אמין</div>
+                <div class="orbit-tag-node ot-3">ירוק</div>
+                <div class="orbit-tag-node ot-4">מהיר</div>
+            </div>
+
+            <div class="why-bullets-column">
+                <div class="why-bullet-card">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                        <h4 class="why-bullet-title">מחירים הוגנים</h4>
+                        <p class="why-bullet-desc">שקיפות מלאה מול הלקוח ללא אותיות קטנות או הפתעות בשלב התשלום.</p>
+                    </div>
+                </div>
+                <div class="why-bullet-card">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                        <h4 class="why-bullet-title">זמינות עונתית מלאה</h4>
+                        <p class="why-bullet-desc">מענה מותאם לכל עונות השנה - הכנת הגינה לחורף סוער או שיקום לקראת הקיץ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="neighborhood-box-row">
+            <div class="locality-card-chip">תל אביב</div>
+            <div class="locality-card-chip">רמת גן</div>
+            <div class="locality-card-chip">הרצליה</div>
+            <div class="locality-card-chip">פתח תקווה</div>
+            <div class="locality-card-chip">ראשון לציון</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title-block">
+            <h2 class="section-title-text">איך זה עובד?</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="process-flow-row">
+            <div class="process-card-node">
+                <div class="process-step-number">1</div>
+                <h3 class="process-node-title">יצירת קשר</h3>
+                <p class="process-node-desc">מתקשרים אלינו ישירות או שולחים הודעה מהירה בוואטסאפ.</p>
+                <span class="status-badge-mini" style="top:auto; bottom:12px; left:50%; transform:translateX(-50%);">מהיר</span>
+            </div>
+            <div class="process-card-node">
+                <div class="process-step-number">2</div>
+                <h3 class="process-node-title">بيקור והערכה</h3>
+                <p class="process-node-desc">מגיעים אליכם לבחינת תנאי השטח וגודל הגינה בפועל.</p>
+                <span class="status-badge-mini" style="top:auto; bottom:12px; left:50%; transform:translateX(-50%);">בחינם</span>
+            </div>
+            <div class="process-card-node">
+                <div class="process-step-number">3</div>
+                <h3 class="process-node-title">הצעת מחיר</h3>
+                <p class="process-node-desc">בניית תוכנית עבודה מפורטת ומתומחרת מראש ללא הפתעות.</p>
+                <span class="status-badge-mini" style="top:auto; bottom:12px; left:50%; transform:translateX(-50%);">שקוף</span>
+            </div>
+            <div class="process-card-node">
+                <div class="process-step-number">4</div>
+                <h3 class="process-node-title">טיפול וסיום</h3>
+                <p class="process-node-desc">מבצעים את פרויקט הגינון לשביעות רצונכם המלאה.</p>
+                <span class="status-badge-mini" style="top:auto; bottom:12px; left:50%; transform:translateX(-50%);">עם אחריות</span>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: rgba(139, 94, 60, 0.05);">
+        <div class="section-title-block">
+            <h2 class="section-title-text">הפרויקטים שלנו</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="projects-packed-grid">
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">גינה פרטית</span>
+                    <h3 class="project-headline-title">עיצוב מחדש של חצר וילה בסגנון טרופי עשיר</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">חצר עסקית</span>
+                    <h3 class="project-headline-title">הקמת תשתית מדשאות וצמחייה למתחם הייטק</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1534710961216-75c974029d75?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">עיצוב מחדש</span>
+                    <h3 class="project-headline-title">התקנת דשא סינתטי ומערכת טפטפות חכמה בחצר</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1557429287-b2e26467fc2b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">טיפול בעצים</span>
+                    <h3 class="project-headline-title">גיזום עצים מאסיבי ושיקום עצי פרי עתיקים</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1622383563227-04401ab4e5ea?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">גינה פרטית</span>
+                    <h3 class="project-headline-title">סידור אבני מדרך מסוגננות ושילוב פרחי עונה</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1563514227147-6d2ff6652c74?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">בניית גדרות</span>
+                    <h3 class="project-headline-title">הקמת גדר עץ דקורטיבית המשתלבת עם הצמחייה</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1507314951162-763b3732459b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">חצר עסקית</span>
+                    <h3 class="project-headline-title">עיצוב גינת כניסה יוקרתית עבור אולם אירועים</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">מערכות השקיה</span>
+                    <h3 class="project-headline-title">תכנון פריסת השקיה חסכונית בגינה מרובת מפלסים</h3>
+                </div>
+            </div>
+            <div class="project-hardware-panel">
+                <div class="project-image-placeholder" style="background-image: url('https://images.unsplash.com/photo-1584467541268-b040f83be3fd?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="project-overlay-content">
+                    <span class="chip-tag" style="width: fit-content;">שיקום גינות</span>
+                    <h3 class="project-headline-title">ניקוי ופינוי יסודי של חצר מוזנחת והפיכתה לפינת חמד</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="seasonal-offers-section">
+        <div class="section-title-block">
+            <h2 class="section-title-text">מבצעי העונה</h2>
+            <div class="title-underline-decor" style="background: var(--cream);"></div>
+        </div>
+
+        <div class="offers-packed-grid">
+            <div class="offer-commercial-card">
+                <span class="status-badge-mini">קיץ</span>
+                <h3 class="offer-title-text">חבילת גיזום וריסוס</h3>
+                <div class="price-tag-huge">₪299</div>
+                <a href="#contact" class="btn-lush-action btn-lime-accent">להזמנה מהירה</a>
+            </div>
+            <div class="offer-commercial-card">
+                <span class="status-badge-mini">חורף</span>
+                <h3 class="offer-title-text">הכנת גינה מקיפה</h3>
+                <div class="price-tag-huge">₪450</div>
+                <a href="#contact" class="btn-lush-action btn-lime-accent">להזמנה מהירה</a>
+            </div>
+            <div class="offer-commercial-card">
+                <span class="status-badge-mini">שנתי</span>
+                <h3 class="offer-title-text">תחזוקה חודשית קבועה</h3>
+                <div class="price-tag-huge">מ-₪199</div>
+                <a href="#contact" class="btn-lush-action btn-lime-accent">להזמנה מהירה</a>
+            </div>
+        </div>
+
+        <div class="offer-scrolling-strip">
+            <div class="marquee-content-node">
+                <span>🌱 מבצע מיוחד — גיזום + השקיה + ניקיון חצר בחבילה אחת במחיר חסר תקדים! 🌱</span>
+                <span>🌱 מבצע מיוחד — גיזום + השקיה + ניקיון חצר בחבילה אחת במחיר חסר תקדים! 🌱</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title-block">
+            <h2 class="section-title-text">מה אומרים הלקוחות</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="testimonials-layout-grid">
+            <div class="testimonial-hardware-card">
+                <div class="reviewer-profile-row">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80" alt="לקוח" class="reviewer-avatar">
+                    <div class="reviewer-identity-block">ישראל ישראלי, תל אביב</div>
+                </div>
+                <div class="review-stars-row">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-quote-body">"עבודה פשוט מדהימה! הגיעו בזמן, ניקו את כל החצר בצורה יסודית והמחיר היה בדיוק מה שסוכם. מומלץ בחום לכולם!"</p>
+            </div>
+            <div class="testimonial-hardware-card">
+                <div class="reviewer-profile-row">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80" alt="לקוח" class="reviewer-avatar">
+                    <div class="reviewer-identity-block">רונית כהן, רמת גן</div>
+                </div>
+                <div class="review-stars-row">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-quote-body">"הקימו לי גינה מאפס כולל דשא סינתטי ומערכת השקיה ממוחשבת. השירות היה אדיב ומקצועי ביותר לאורך כל הדרך."</p>
+            </div>
+            <div class="testimonial-hardware-card">
+                <div class="reviewer-profile-row">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="לקוח" class="reviewer-avatar">
+                    <div class="reviewer-identity-block">אבי לוי, הרצליה</div>
+                </div>
+                <div class="review-stars-row">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="review-quote-body">"הצילו לי עץ לימון עתיק שכמעט מת ממזיקים קשים. רואים שיש להם ידע עצום וניסיון אמיתי בשטח הגינון."</p>
+            </div>
+        </div>
+
+        <div class="centered-reviews-metric">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 0 8.5C17 15 15 18 11 20z"/></svg>
+            <span>מעל 600 ביקורות חיוביות של לקוחות מרוצים מכל רחבי הארץ</span>
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 0 8.5C17 15 15 18 11 20z"/></svg>
+        </div>
+    </section>
+
+    <section style="background-color: rgba(45, 106, 79, 0.03);">
+        <div class="section-title-block">
+            <h2 class="section-title-text">שאלות נפוצות</h2>
+            <div class="title-underline-decor"></div>
+        </div>
+
+        <div class="faq-accordion-stack">
+            <div class="faq-hardware-row">
+                <div class="faq-trigger-header">
+                    <span>כמה עולה גיזום בסיסי של חצר?</span>
+                    <div class="faq-toggle-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+                </div>
+                <div class="faq-response-panel">
+                    <p>מחיר הגיזום משתנה בהתאם לגודל הגינה, מורכבות העבודה וכמות הגזם שיש לפנות. אנו מספקים הצעת מחיר מדויקת בחינם לחלוטין לאחר בדיקת השטח בשטח ללא התחייבות.</p>
+                </div>
+            </div>
+
+            <div class="faq-hardware-row">
+                <div class="faq-trigger-header">
+                    <span>האם אתם ע
